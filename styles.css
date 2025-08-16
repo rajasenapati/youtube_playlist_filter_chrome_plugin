@@ -1,0 +1,190 @@
+/* YouTube Playlist Filter — styles (z-index/layout fix) */
+.ytpfilter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;           /* ensure it's above header hero card */
+  margin: 12px 0 8px 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid rgba(128,128,128,.25);
+  border-radius: 12px;
+  background: rgba(18,18,18,.85);
+  backdrop-filter: blur(6px);
+  color: #eee;
+  /* defensive */
+  pointer-events: auto;
+  clear: both;
+}
+
+html[dark] .ytpfilter-bar { background: rgba(18,18,18,.85); color: #eee; }
+html:not([dark]) .ytpfilter-bar { background: rgba(255,255,255,.9); color: #111; }
+
+/* Ensure the bar occupies full width row under playlist header layout */
+ytd-playlist-header-renderer + .ytpfilter-bar {
+  grid-column: 1 / -1;
+  display: block;
+}
+
+.ytpfilter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ytpfilter-input {
+  height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(128,128,128,.35);
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.ytpfilter-input:focus {
+  border-color: rgba(76,120,255,.8);
+  box-shadow: 0 0 0 3px rgba(76,120,255,.15);
+}
+
+#ytpfilter-q {
+  min-width: 260px;
+  flex: 1 1 300px;
+}
+
+.ytpfilter-duration {
+  width: 140px;
+}
+
+.ytpfilter-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-left: 6px;
+}
+
+.ytpfilter-btn {
+  height: 34px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(128,128,128,.35);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ytpfilter-btn:hover {
+  border-color: rgba(128,128,128,.6);
+}
+
+.ytpfilter-count {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.ytpfilter-hint {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.ytpfilter-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.ytpfilter-hidden {
+  display: none !important;
+}
+
+.ytpfilter-select {
+  height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(128,128,128,.35);
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.ytpfilter-select:focus {
+  border-color: rgba(76,120,255,.8);
+  box-shadow: 0 0 0 3px rgba(76,120,255,.15);
+}
+
+.ytpfilter-wrap {
+  gap: 8px;
+  align-items: center;
+}
+
+
+/* === Floatable / draggable mode (compact, single-line) === */
+.ytpfilter-bar.floating {
+  position: fixed !important;
+  top: 12px;
+  left: 12px;
+  max-width: 98vw;
+  width: auto;
+  cursor: default;
+  user-select: none;
+  z-index: 9999;
+}
+
+.ytpfilter-bar.floating .ytpfilter-wrap {
+  flex-wrap: nowrap;          /* try to keep in one row */
+  overflow-x: auto;           /* allow horizontal scroll if truly necessary */
+  gap: 6px;
+}
+
+.ytpfilter-drag {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  cursor: move;
+  user-select: none;
+  opacity: 0.7;
+}
+
+.ytpfilter-drag:hover { opacity: 1; }
+
+/* Hide labels in floating to save space; selects remain clear by their values */
+.ytpfilter-bar.floating .ytpfilter-label {
+  display: none;
+}
+
+/* Slightly smaller controls in floating */
+.ytpfilter-bar.floating .ytpfilter-input,
+.ytpfilter-bar.floating .ytpfilter-select,
+.ytpfilter-bar.floating .ytpfilter-btn {
+  height: 32px;
+  padding: 4px 8px;
+}
+
+/* Flexible widths so the row doesn't wrap */
+.ytpfilter-bar.floating #ytpfilter-q {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+.ytpfilter-bar.floating .ytpfilter-duration {
+  width: 120px;
+  min-width: 100px;
+}
+
+.ytpfilter-bar .ytpfilter-count {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.ytpfilter-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(128,128,128,.35);
+  opacity: .85;
+}
+
